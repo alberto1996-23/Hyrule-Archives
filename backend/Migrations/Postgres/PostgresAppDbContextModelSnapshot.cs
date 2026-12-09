@@ -278,7 +278,7 @@ namespace backend.Migrations.Postgres
                         .HasColumnType("uuid");
 
                     b.Property<DateTime>("ReleaseDate")
-                        .HasColumnType("timestamp with time zone");
+                        .HasColumnType("date");
 
                     b.Property<string>("Source")
                         .IsRequired()
@@ -1202,7 +1202,7 @@ namespace backend.Migrations.Postgres
                         .HasColumnType("integer");
 
                     b.Property<DateTime>("OriginalReleaseDate")
-                        .HasColumnType("timestamp with time zone");
+                        .HasColumnType("date");
 
                     b.Property<string>("Slug")
                         .IsRequired()

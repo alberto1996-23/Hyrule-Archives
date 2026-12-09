@@ -82,7 +82,7 @@ namespace backend.Migrations.Postgres
                     MobyGameId = table.Column<int>(type: "integer", nullable: false),
                     Title = table.Column<string>(type: "character varying(200)", maxLength: 200, nullable: false),
                     BoxArtPath = table.Column<string>(type: "character varying(500)", maxLength: 500, nullable: false),
-                    OriginalReleaseDate = table.Column<DateTime>(type: "timestamp with time zone", nullable: false)
+                    OriginalReleaseDate = table.Column<DateTime>(type: "date", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -214,7 +214,7 @@ namespace backend.Migrations.Postgres
                     GameId = table.Column<Guid>(type: "uuid", nullable: false),
                     PlatformId = table.Column<Guid>(type: "uuid", nullable: false),
                     RegionId = table.Column<Guid>(type: "uuid", nullable: false),
-                    ReleaseDate = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    ReleaseDate = table.Column<DateTime>(type: "date", nullable: false),
                     Source = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false)
                 },
                 constraints: table =>
