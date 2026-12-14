@@ -199,8 +199,7 @@ namespace backend.Migrations.Postgres
                         .HasColumnType("character varying(200)");
 
                     b.Property<string>("Summary")
-                        .HasMaxLength(2000)
-                        .HasColumnType("character varying(2000)");
+                        .HasColumnType("text");
 
                     b.Property<string>("Title")
                         .IsRequired()

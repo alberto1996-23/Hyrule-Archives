@@ -75,10 +75,12 @@ var authenticationBuilder = builder.Services.AddAuthentication(options =>
     options.LogoutPath = "/auth/logout";
     options.Cookie.Name = "HyruleArchives.Auth";
     options.Cookie.HttpOnly = true;
-    options.Cookie.SameSite = SameSiteMode.Lax;
+    // Allow the hosted frontend to send the backend's session cookie.
+    // Keep plain HTTP working for local development.
+    options.Cookie.SameSite = allowInsecureLocalAuthCookie ? SameSiteMode.Lax : SameSiteMode.None;
     options.Cookie.SecurePolicy = allowInsecureLocalAuthCookie
         ? CookieSecurePolicy.None
-        : CookieSecurePolicy.SameAsRequest;
+        : CookieSecurePolicy.Always;
     options.SlidingExpiration = true;
     options.Events = new CookieAuthenticationEvents
     {

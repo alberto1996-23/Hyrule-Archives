@@ -19,7 +19,6 @@ public class Game
     [MaxLength(200)]
     public string Slug { get; set; } = string.Empty;
 
-    [MaxLength(2000)]
     public string? Summary { get; set; }
 
     [MaxLength(500)]
