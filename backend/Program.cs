@@ -216,6 +216,12 @@ if (!allowInsecureLocalAuthCookie)
     app.UseHttpsRedirection();
 }
 
+var servesFrontend = File.Exists(Path.Combine(app.Environment.ContentRootPath, "wwwroot", "index.html"));
+if (servesFrontend)
+{
+    app.UseStaticFiles();
+}
+
 app.UseCors("Frontend");
 
 app.UseAuthentication();
@@ -263,6 +269,14 @@ if (app.Environment.IsDevelopment())
 if (app.Environment.IsDevelopment() || app.Environment.IsEnvironment("Testing"))
 {
     app.MapDevAuthEndpoints();
+}
+
+if (servesFrontend)
+{
+    // Keep unknown API and hub requests out of the React router.
+    app.MapFallbackToFile("/", "index.html");
+    app.MapFallbackToFile("/auth/callback", "index.html");
+    app.MapFallbackToFile("{*path:nonfile:regex(^(?!(api|auth|hubs)(/|$)).*)}", "index.html");
 }
 
 app.Run();

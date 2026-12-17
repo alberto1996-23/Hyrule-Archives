@@ -10,6 +10,11 @@ function resolveApiBaseUrl() {
     return configuredApiBaseUrl || LOCAL_BACKEND_BY_PROTOCOL['http:'];
   }
 
+  // The combined Docker build serves React, OAuth and SignalR from one origin.
+  if (configuredApiBaseUrl === '/') {
+    return window.location.origin;
+  }
+
   const isLocalhost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
 
   if (!isLocalhost) {
